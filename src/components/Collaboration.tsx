@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 
 export function Collaboration() {
@@ -31,6 +32,7 @@ export function Collaboration() {
   const lineOpacity = useTransform(smoothProgress, [0.1, 0.2, 0.45, 0.55], [0, 1, 1, 0]);
   const quoteOpacity = useTransform(smoothProgress, [0.1, 0.2, 0.35, 0.45], [0, 1, 1, 0]);
   const quoteScale = useTransform(smoothProgress, [0.1, 0.2, 0.35, 0.45], [0.9, 1, 1, 1.1]);
+  const scrollHintOpacity = useTransform(smoothProgress, [0, 0.12, 0.22], [1, 1, 0]);
 
   return (
     <section
@@ -80,6 +82,22 @@ export function Collaboration() {
         />
 
         <motion.div
+          className="absolute left-0 right-0 top-[5.5rem] z-30 flex flex-col items-center gap-1.5 md:hidden"
+          style={{ opacity: scrollHintOpacity }}
+          aria-hidden
+        >
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#1B203D]/55">
+            Continue scrolling
+          </p>
+          <motion.div
+            animate={{ y: [0, 5, 0] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ChevronDown className="h-4 w-4 text-[#1B203D]/45" strokeWidth={2} />
+          </motion.div>
+        </motion.div>
+
+        <motion.div
           className="relative z-20 mb-4 w-full text-center md:mb-6"
           style={{ opacity: quoteOpacity, scale: quoteScale }}
         >
@@ -107,12 +125,12 @@ export function Collaboration() {
             style={{ x: rightX, opacity: initialLogosOpacity }}
             className="absolute z-30 flex items-center justify-center"
           >
-            <div className="relative h-20 w-20 overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl md:h-36 md:w-36 md:rounded-[2rem]">
+            <div className="relative h-20 w-20 overflow-hidden rounded-2xl md:h-36 md:w-36 md:rounded-[2rem]">
               <Image
                 src="/partner-pii.png"
                 alt="Pii Digital Technologies Logo"
                 fill
-                className="object-contain p-2 md:p-4"
+                className="object-contain"
               />
             </div>
           </motion.div>
