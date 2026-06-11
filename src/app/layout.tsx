@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Sora, Manrope, JetBrains_Mono } from "next/font/google";
 import { softwareApplicationJsonLd } from "@/lib/json-ld";
 import { DemoModalProvider } from "@/components/providers/DemoModalProvider";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
   display: "swap",
 });
 
-const sora = Sora({
-  variable: "--font-sora",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -86,7 +91,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${sora.variable} h-full scroll-smooth antialiased`}
+      className={`${sora.variable} ${manrope.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased`}
     >
       <head>
         <script
@@ -96,7 +101,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full bg-white font-sans text-gray-900">
+      <body className="min-h-full bg-[#DDE3D8] font-sans text-[#1C2352]">
         <DemoModalProvider>{children}</DemoModalProvider>
       </body>
     </html>

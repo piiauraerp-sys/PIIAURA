@@ -14,16 +14,16 @@ export function TrustBadges() {
 
   return (
     <section
-      className="overflow-hidden border-y border-gray-100 bg-white py-5"
+      className="overflow-hidden border-y border-brand-100 bg-white py-6"
       aria-label="Trust and compliance badges"
     >
       <div className="flex animate-marquee whitespace-nowrap">
         {doubled.map((badge, i) => (
           <span
             key={`${badge}-${i}`}
-            className="inline-flex items-center gap-2 px-6 text-sm font-medium text-gray-500"
+            className="inline-flex items-center gap-3 px-8 font-mono text-[11px] uppercase text-gray-500"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
+            <span className="h-2 w-2 bg-brand-600" />
             {badge}
           </span>
         ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Select from "@radix-ui/react-select";
 import { motion, useReducedMotion } from "framer-motion";
@@ -26,14 +27,51 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
   const reducedMotion = useReducedMotion();
   const [submitted, setSubmitted] = useState(false);
   const [fullName, setFullName] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
   const [email, setEmail] = useState("");
   const [institution, setInstitution] = useState("");
   const [studentSize, setStudentSize] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
   const [preferredTime, setPreferredTime] = useState("");
 
-  const handleSubmit = () => {
-    setSubmitted(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async () => {
+    if (!fullName || !phoneNumber || !email) {
+      alert("Please fill out your name, phone number, and email.");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const scriptURL =
+        "https://script.google.com/macros/s/AKfycbxJkMhhHqnLONUaD7Lw3gQqyBdBtHrjCmLSu0h4nCCZglmDs738LijjbuCDRcdWykYnoQ/exec";
+      
+      // Google Apps Script only reads e.parameter for urlencoded POST bodies (not FormData/multipart).
+      const payload = new URLSearchParams({
+        FullName: fullName,
+        PhoneNumber: phoneNumber,
+        Email: email,
+        Institution: institution,
+        StudentSize: studentSize,
+        PreferredDate: preferredDate,
+        PreferredTime: preferredTime,
+      });
+
+      await fetch(scriptURL, {
+        method: "POST",
+        body: payload,
+        mode: "no-cors",
+      });
+
+      setSubmitted(true);
+    } catch (error) {
+      console.error("Error submitting form", error);
+      alert("There was an issue submitting the form. Please try again or call us.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleOpenChange = (nextOpen: boolean) => {
@@ -46,17 +84,23 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
   return (
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50 data-[state=open]:animate-fade-in" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-full max-w-4xl -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-3xl border-0 p-0 shadow-2xl outline-none">
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-gray-950/42 data-[state=open]:animate-fade-in" />
+        <Dialog.Content className="os-panel fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-full max-w-4xl -translate-x-1/2 -translate-y-1/2 overflow-hidden p-0 outline-none">
           <Dialog.Title className="sr-only">Book Your Free Demo Session</Dialog.Title>
           <div className="grid max-h-[90vh] grid-cols-1 overflow-y-auto md:grid-cols-2">
-            <div className="flex flex-col justify-between bg-brand-600 p-10 text-white">
+            <div className="relative flex flex-col justify-between overflow-hidden bg-brand-600 p-10 text-white">
               <div>
-                <p className="font-display text-2xl font-bold">Pii Aura</p>
-                <p className="mt-2 text-brand-100">
-                  Smarter ERP. Stronger Education.
+                <Image
+                  src="/logo-main.png"
+                  alt="Pii Aura Logo"
+                  width={64}
+                  height={64}
+                  className="relative object-contain rounded-xl overflow-hidden"
+                />
+                <p className="relative mt-2 font-mono text-[10px] uppercase text-brand-100">
+                  Educational Operating System
                 </p>
-                <ul className="mt-8 space-y-4">
+                <ul className="relative mt-8 space-y-4">
                   {benefits.map((benefit) => (
                     <li key={benefit} className="flex items-center gap-3 text-sm">
                       <CheckCircle2 className="h-5 w-5 shrink-0 text-brand-200" />
@@ -67,7 +111,7 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
               </div>
               <a
                 href="tel:+917989995014"
-                className="mt-8 text-sm font-medium text-brand-100 hover:text-white"
+                className="relative mt-8 font-mono text-xs text-brand-100 hover:text-white"
               >
                 +91 79899 95014
               </a>
@@ -75,7 +119,7 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
 
             <div className="relative bg-white p-10">
               <Dialog.Close
-                className="absolute right-4 top-4 rounded-lg p-1 text-gray-400 hover:bg-gray-50 hover:text-gray-600"
+                className="absolute right-4 top-4 p-1 text-gray-400 hover:bg-brand-50 hover:text-brand-600"
                 aria-label="Close"
               >
                 <X className="h-5 w-5" />
@@ -88,8 +132,8 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <CheckCircle2 className="mb-4 h-16 w-16 text-green-500" />
-                  <p className="font-display text-xl font-semibold text-gray-900">
+                  <CheckCircle2 className="mb-4 h-16 w-16 text-brand-600" />
+                  <p className="font-display text-xl font-semibold text-gray-950">
                     Session Confirmed!
                   </p>
                   <p className="mt-2 max-w-xs text-sm text-gray-500">
@@ -98,7 +142,7 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
                 </motion.div>
               ) : (
                 <>
-                  <h2 className="font-display text-2xl font-bold text-gray-900">
+                  <h2 className="font-display text-3xl font-semibold text-gray-950">
                     Book Your Free Demo Session
                   </h2>
                   <div className="mt-6 space-y-4">
@@ -111,7 +155,20 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
                         type="text"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-100"
+                        className="w-full border border-brand-100 px-4 py-2.5 text-sm outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="phone" className="mb-1.5 block text-sm font-medium text-gray-700">
+                        Phone Number
+                      </label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        value={phoneNumber}
+                        onChange={(e) => setPhoneNumber(e.target.value)}
+                        placeholder="+91"
+                        className="w-full border border-brand-100 px-4 py-2.5 text-sm outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
                       />
                     </div>
                     <div>
@@ -123,7 +180,7 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-100"
+                        className="w-full border border-brand-100 px-4 py-2.5 text-sm outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
                       />
                     </div>
                     <div>
@@ -135,7 +192,7 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
                         type="text"
                         value={institution}
                         onChange={(e) => setInstitution(e.target.value)}
-                        className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-100"
+                        className="w-full border border-brand-100 px-4 py-2.5 text-sm outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
                       />
                     </div>
                     <div>
@@ -143,14 +200,14 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
                         Student Size
                       </label>
                       <Select.Root value={studentSize} onValueChange={setStudentSize}>
-                        <Select.Trigger className="flex w-full items-center justify-between rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-100">
+                        <Select.Trigger className="flex w-full items-center justify-between border border-brand-100 px-4 py-2.5 text-sm outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100">
                           <Select.Value placeholder="Select student network size" />
                           <Select.Icon>
                             <ChevronDown className="h-4 w-4 text-gray-400" />
                           </Select.Icon>
                         </Select.Trigger>
                         <Select.Portal>
-                          <Select.Content className="z-[60] overflow-hidden rounded-xl border border-gray-100 bg-white shadow-lg">
+                          <Select.Content className="z-[60] overflow-hidden border border-brand-100 bg-white shadow-lg">
                             <Select.Viewport className="p-1">
                               {[
                                 "100–500",
@@ -161,7 +218,7 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
                                 <Select.Item
                                   key={option}
                                   value={option}
-                                  className="cursor-pointer rounded-lg px-3 py-2 text-sm outline-none data-[highlighted]:bg-brand-50 data-[highlighted]:text-brand-600"
+                                  className="cursor-pointer px-3 py-2 text-sm outline-none data-[highlighted]:bg-brand-50 data-[highlighted]:text-brand-600"
                                 >
                                   <Select.ItemText>{option}</Select.ItemText>
                                 </Select.Item>
@@ -180,7 +237,7 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
                         type="date"
                         value={preferredDate}
                         onChange={(e) => setPreferredDate(e.target.value)}
-                        className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-100"
+                        className="w-full border border-brand-100 px-4 py-2.5 text-sm outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
                       />
                     </div>
                     <div>
@@ -194,10 +251,10 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
                             type="button"
                             onClick={() => setPreferredTime(slot)}
                             className={cn(
-                              "rounded-xl border px-4 py-2 text-sm font-medium transition-colors",
+                              "border px-4 py-2 font-mono text-xs transition-colors",
                               preferredTime === slot
                                 ? "border-brand-600 bg-brand-600 text-white"
-                                : "border-gray-200 text-gray-600 hover:border-brand-300",
+                                : "border-brand-100 text-gray-600 hover:border-brand-600",
                             )}
                           >
                             {slot}
@@ -208,9 +265,13 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
                     <button
                       type="button"
                       onClick={handleSubmit}
-                      className="mt-6 w-full rounded-xl bg-brand-600 py-3 font-semibold text-white transition-colors hover:bg-brand-700"
+                      disabled={isSubmitting}
+                      className={cn(
+                        "mt-6 w-full py-3 font-mono text-xs uppercase text-white transition-colors",
+                        isSubmitting ? "bg-brand-400 cursor-not-allowed" : "bg-brand-600 hover:bg-brand-700"
+                      )}
                     >
-                      Confirm Demo Session →
+                      {isSubmitting ? "Submitting..." : "Confirm Demo Session"}
                     </button>
                   </div>
                 </>

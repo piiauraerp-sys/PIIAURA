@@ -1,17 +1,21 @@
+import dynamic from "next/dynamic";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { Problem } from "@/components/Problem";
-import { ModulesGrid } from "@/components/ModulesGrid";
-import { Roles } from "@/components/Roles";
-import { InstitutionTypes } from "@/components/InstitutionTypes";
-import { StatsBar } from "@/components/StatsBar";
-import { TrustBadges } from "@/components/TrustBadges";
-import { CTA } from "@/components/CTA";
-import { Footer } from "@/components/Footer";
+
+const Problem = dynamic(() => import("@/components/Problem").then((mod) => mod.Problem));
+const ModulesGrid = dynamic(() => import("@/components/ModulesGrid").then((mod) => mod.ModulesGrid));
+const Roles = dynamic(() => import("@/components/Roles").then((mod) => mod.Roles));
+const InstitutionTypes = dynamic(() => import("@/components/InstitutionTypes").then((mod) => mod.InstitutionTypes));
+const Collaboration = dynamic(() => import("@/components/Collaboration").then((mod) => mod.Collaboration));
+const StatsBar = dynamic(() => import("@/components/StatsBar").then((mod) => mod.StatsBar));
+const TrustBadges = dynamic(() => import("@/components/TrustBadges").then((mod) => mod.TrustBadges));
+const CTA = dynamic(() => import("@/components/CTA").then((mod) => mod.CTA));
+const Footer = dynamic(() => import("@/components/Footer").then((mod) => mod.Footer));
 
 export default function Home() {
   return (
     <>
+
       <Navbar />
       <main>
         <Hero />
@@ -19,6 +23,7 @@ export default function Home() {
         <ModulesGrid />
         <Roles />
         <InstitutionTypes />
+        <Collaboration />
         <StatsBar />
         <TrustBadges />
         <CTA />

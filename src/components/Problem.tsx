@@ -2,94 +2,85 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { BarChart2, Building2, Unplug } from "lucide-react";
 
 const problems = [
   {
-    icon: Unplug,
-    title: "Disconnected Tools",
+    code: "01",
+    title: "Fragmented inputs",
     description:
-      "Admissions in spreadsheets, fees in another app, attendance on paper — nothing talks to each other.",
-    iconBg: "bg-rose-50",
-    iconColor: "text-rose-500",
+      "Admissions, fees, attendance, and academic records are captured in different places, so every report starts with reconciliation.",
   },
   {
-    icon: Building2,
-    title: "Multi-Branch Chaos",
+    code: "02",
+    title: "Slow institutional visibility",
     description:
-      "Managing multiple campuses with separate systems creates data silos and reporting nightmares.",
-    iconBg: "bg-amber-50",
-    iconColor: "text-amber-500",
+      "Leadership sees branch health after the moment has passed, with decisions depending on exports, calls, and manual escalation.",
   },
   {
-    icon: BarChart2,
-    title: "Zero Real-Time Analytics",
+    code: "03",
+    title: "Operational drag at scale",
     description:
-      "Leadership makes decisions on week-old reports while opportunities slip through the cracks.",
-    iconBg: "bg-orange-50",
-    iconColor: "text-orange-500",
+      "Every new campus multiplies permission models, reporting formats, fee logic, and parent communication complexity.",
   },
 ];
 
 export function Problem() {
   const reducedMotion = useReducedMotion();
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.15 });
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.18 });
 
   return (
-    <section id="features" className="section-padding bg-white">
+    <section id="features" className="section-padding relative overflow-hidden bg-transparent">
+      <div className="section-marker absolute right-0 top-10">01</div>
       <div className="mx-auto max-w-7xl">
-        <div className="text-center">
-          <h2 className="font-display text-3xl font-bold text-gray-900 lg:text-4xl">
-            The Problem With How Institutions Run Today
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-500">
-            Most schools and colleges operate on 5 to 15 disconnected tools. The
-            hidden cost is chaos, errors, and lost revenue.
-          </p>
-        </div>
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+          <div className="lg:sticky lg:top-28 z-10 pb-4 lg:pb-0">
+            <h2 className="mt-5 font-display text-5xl font-extrabold leading-[0.95] text-[#1B203D] lg:text-7xl">
+              Institutions do not need another tool. They need an operating layer.
+            </h2>
+          </div>
 
-        <motion.div
-          ref={ref}
-          className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3"
-          initial="hidden"
-          animate={inView ? "visible" : "hidden"}
-          variants={{
-            hidden: {},
-            visible: {
-              transition: { staggerChildren: reducedMotion ? 0 : 0.15 },
-            },
-          }}
-        >
-          {problems.map((problem) => (
-            <motion.div
-              key={problem.title}
-              variants={{
-                hidden: { opacity: 0, y: 24 },
-                visible: { opacity: 1, y: 0 },
-              }}
-              transition={{ duration: reducedMotion ? 0 : 0.5 }}
-              className="cursor-default rounded-2xl border border-gray-100 bg-white p-7 shadow-card transition-all duration-300 hover:border-brand-100 hover:shadow-card-hover"
-            >
-              <div
-                className={`flex h-12 w-12 items-center justify-center rounded-xl ${problem.iconBg}`}
+          <motion.div
+            ref={ref}
+            className="relative pt-8 flex flex-col gap-6"
+            initial="hidden"
+            animate={inView ? "visible" : "hidden"}
+            variants={{
+              hidden: {},
+              visible: {
+                transition: { staggerChildren: reducedMotion ? 0 : 0.16 },
+              },
+            }}
+          >
+            {problems.map((problem, index) => (
+              <motion.div
+                key={problem.title}
+                variants={{
+                  hidden: { opacity: 0, y: 20 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+                transition={{ duration: reducedMotion ? 0 : 0.5 }}
+                className="relative grid gap-6 rounded-3xl border border-white/80 bg-white p-8 shadow-md md:grid-cols-[auto_1fr]"
               >
-                <problem.icon className={`h-6 w-6 ${problem.iconColor}`} />
-              </div>
-              <h3 className="mt-5 font-semibold text-gray-900">
-                {problem.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-gray-500">
-                {problem.description}
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
+                <p className="font-mono text-5xl font-light text-brand-500">
+                  {problem.code}
+                </p>
+                <div className="pt-2">
+                  <h3 className="font-display text-3xl font-extrabold text-[#1B203D]">
+                    {problem.title}
+                  </h3>
+                  <p className="mt-3 max-w-xl font-bold text-lg leading-relaxed text-[#1B203D]/80">
+                    {problem.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
 
-        <div className="mt-12 rounded-2xl bg-brand-600 p-8 text-center">
-          <p className="font-display text-xl font-semibold text-white">
-            Pii Aura fixes all of this. One login. One unified educational
-            infrastructure.
-          </p>
+            <div className="mt-6 rounded-3xl bg-brand-500 p-8 shadow-lg shadow-brand-500/20">
+              <p className="max-w-3xl font-display text-3xl font-extrabold leading-tight text-white lg:text-4xl">
+                Pii Aura turns those disconnected processes into one programmable education infrastructure.
+              </p>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
