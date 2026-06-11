@@ -112,9 +112,20 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
     }
   };
 
+  const resetForm = () => {
+    setFullName("");
+    setPhoneNumber("");
+    setEmail("");
+    setInstitution("");
+    setStudentSize("");
+    setPreferredDate("");
+    setPreferredTime("");
+  };
+
   const handleOpenChange = (nextOpen: boolean) => {
     if (!nextOpen) {
       setSubmitted(false);
+      resetForm();
     }
     onOpenChange(nextOpen);
   };
