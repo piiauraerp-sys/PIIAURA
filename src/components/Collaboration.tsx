@@ -15,72 +15,51 @@ export function Collaboration() {
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
-  // Logos merging horizontally
-  const leftX = useTransform(smoothProgress, [0.1, 0.5], ["-32vw", "0vw"]);
-  const rightX = useTransform(smoothProgress, [0.1, 0.5], ["32vw", "0vw"]);
-
-  // Opacity of the initial two logos fades out at 0.5
+  const leftX = useTransform(smoothProgress, [0.1, 0.5], ["-28vw", "0vw"]);
+  const rightX = useTransform(smoothProgress, [0.1, 0.5], ["28vw", "0vw"]);
   const initialLogosOpacity = useTransform(smoothProgress, [0.45, 0.52], [1, 0]);
-
-  // The new merged logo scales up and fades in at 0.5
   const mixedLogoOpacity = useTransform(smoothProgress, [0.48, 0.55], [0, 1]);
-  const mixedLogoScale = useTransform(smoothProgress, [0.48, 0.6], [0.8, 1]);
-
-  // Burst effect
+  const mixedLogoScale = useTransform(smoothProgress, [0.48, 0.6], [0.85, 1]);
   const burstScale = useTransform(smoothProgress, [0.45, 0.55], [0, 2]);
   const burstOpacity = useTransform(smoothProgress, [0.45, 0.5, 0.6], [0, 0.8, 0]);
-
-  // Text Reveal
   const textOpacity = useTransform(smoothProgress, [0.55, 0.65], [0, 1]);
   const textY = useTransform(smoothProgress, [0.55, 0.65], [20, 0]);
-
-  // Connection Lines
   const linePathLength = useTransform(smoothProgress, [0.1, 0.45], [0, 1]);
   const lineOpacity = useTransform(smoothProgress, [0.1, 0.2, 0.45, 0.55], [0, 1, 1, 0]);
-
-  // Quote while scrolling (appears between the logos before they merge)
   const quoteOpacity = useTransform(smoothProgress, [0.1, 0.2, 0.35, 0.45], [0, 1, 1, 0]);
   const quoteScale = useTransform(smoothProgress, [0.1, 0.2, 0.35, 0.45], [0.9, 1, 1, 1.1]);
 
   return (
-    <section 
-      ref={containerRef} 
+    <section
+      ref={containerRef}
       id="collaboration"
-      className="relative min-h-[300vh] bg-sage-300"
+      className="relative min-h-[250vh] bg-sage-300"
     >
-      <div className="sticky top-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden">
-        
-        {/* Background ambient particles */}
+      <div className="sticky top-0 flex h-[100dvh] w-full flex-col items-center justify-center overflow-hidden px-4 py-20 md:px-6 md:py-24">
         <div className="absolute inset-0 z-0 opacity-20" aria-hidden>
-          <div className="absolute top-[20%] left-[10%] h-32 w-32 rounded-full bg-brand-500 blur-3xl opacity-30"></div>
-          <div className="absolute bottom-[20%] right-[10%] h-40 w-40 rounded-full bg-brand-500 blur-3xl opacity-20"></div>
+          <div className="absolute left-[10%] top-[20%] h-32 w-32 rounded-full bg-brand-500 opacity-30 blur-3xl" />
+          <div className="absolute bottom-[20%] right-[10%] h-40 w-40 rounded-full bg-brand-500 opacity-20 blur-3xl" />
         </div>
 
-        {/* Dynamic Quote While Scrolling */}
-        <motion.div
-          className="absolute top-24 md:top-40 w-full z-20 text-center px-6"
-          style={{ opacity: quoteOpacity, scale: quoteScale }}
-        >
-          <h2 className="font-display text-4xl md:text-5xl font-extrabold text-[#1B203D]">
-            Collaborating Partners
-          </h2>
-        </motion.div>
-
-        {/* The Connection Lines SVG */}
-        <motion.svg 
-          className="absolute inset-0 z-10 h-full w-full pointer-events-none"
+        <motion.svg
+          className="pointer-events-none absolute inset-0 z-10 h-full w-full"
           style={{ opacity: lineOpacity }}
           viewBox="0 0 1000 600"
           preserveAspectRatio="none"
         >
           <pattern id="blueprint-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1B203D" strokeOpacity="0.05" strokeWidth="1"/>
+            <path
+              d="M 40 0 L 0 0 0 40"
+              fill="none"
+              stroke="#1B203D"
+              strokeOpacity="0.05"
+              strokeWidth="1"
+            />
           </pattern>
           <rect width="100%" height="100%" fill="url(#blueprint-grid)" />
-          
           <motion.path
             d="M 200 300 L 800 300"
             fill="none"
@@ -91,89 +70,87 @@ export function Collaboration() {
           />
         </motion.svg>
 
-        {/* Central Glow Burst */}
         <motion.div
-          className="absolute z-20 h-96 w-96 rounded-full bg-brand-400 blur-3xl mix-blend-multiply"
-          style={{
-            scale: burstScale,
-            opacity: burstOpacity,
-          }}
+          className="absolute z-20 h-72 w-72 rounded-full bg-brand-400 mix-blend-multiply blur-3xl md:h-96 md:w-96"
+          style={{ scale: burstScale, opacity: burstOpacity }}
         />
-
-        {/* Central Rings */}
         <motion.div
-          className="absolute z-20 h-[500px] w-[500px] rounded-full border border-brand-500"
+          className="absolute z-20 h-[360px] w-[360px] rounded-full border border-brand-500 md:h-[500px] md:w-[500px]"
           style={{ scale: burstScale, opacity: burstOpacity }}
         />
 
-        {/* Logos Container */}
-        <div className="relative z-30 flex h-64 w-full items-center justify-center">
-          
-          {/* Left Logo - WebAura */}
+        <motion.div
+          className="relative z-20 mb-4 w-full text-center md:mb-6"
+          style={{ opacity: quoteOpacity, scale: quoteScale }}
+        >
+          <h2 className="font-display text-3xl font-extrabold text-[#1B203D] md:text-5xl">
+            Collaborating Partners
+          </h2>
+        </motion.div>
+
+        <div className="relative z-30 flex min-h-[180px] w-full max-w-4xl flex-1 items-center justify-center md:min-h-[240px]">
           <motion.div
             style={{ x: leftX, opacity: initialLogosOpacity }}
             className="absolute z-30 flex items-center justify-center"
           >
-            <div className="relative h-24 w-24 md:h-56 md:w-56 overflow-hidden rounded-2xl md:rounded-[2rem] bg-[#050505] shadow-2xl border border-white/10">
+            <div className="relative h-20 w-20 overflow-hidden rounded-2xl border border-white/10 bg-[#050505] shadow-2xl md:h-36 md:w-36 md:rounded-[2rem]">
               <Image
                 src="/logo-w-transparent.png"
                 alt="WebAura Logo"
                 fill
-                className="object-contain p-4 md:p-8"
+                className="object-contain p-3 md:p-6"
               />
             </div>
           </motion.div>
 
-          {/* Right Logo - Pii Digital */}
           <motion.div
             style={{ x: rightX, opacity: initialLogosOpacity }}
             className="absolute z-30 flex items-center justify-center"
           >
-            <div className="relative h-24 w-24 md:h-56 md:w-56 overflow-hidden rounded-2xl md:rounded-[2rem] bg-black shadow-2xl border border-white/10">
+            <div className="relative h-20 w-20 overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl md:h-36 md:w-36 md:rounded-[2rem]">
               <Image
                 src="/partner-pii.png"
                 alt="Pii Digital Technologies Logo"
                 fill
-                className="object-cover"
+                className="object-contain p-2 md:p-4"
               />
             </div>
           </motion.div>
 
-          {/* Final Mixed Logo - Pii Aura ERP */}
           <motion.div
             style={{ scale: mixedLogoScale, opacity: mixedLogoOpacity }}
             className="absolute z-40 flex items-center justify-center"
           >
-            <div className="relative h-32 w-32 md:h-72 md:w-72 overflow-hidden rounded-[1.5rem] md:rounded-[2.5rem] bg-black shadow-2xl border border-white/10">
+            <div className="relative h-24 w-24 overflow-hidden rounded-[1.25rem] border border-white/10 bg-black shadow-2xl md:h-44 md:w-44 md:rounded-[2rem]">
               <Image
                 src="/logo-mixed.png"
                 alt="Pii Aura ERP Solutions"
                 fill
-                className="object-cover"
+                className="object-contain p-2 md:p-4"
               />
             </div>
           </motion.div>
-
         </div>
 
-        {/* Text Reveal */}
         <motion.div
-          className="absolute bottom-4 md:bottom-12 lg:bottom-16 w-full z-40 text-center px-4 md:px-6"
+          className="relative z-40 mt-6 w-full max-w-2xl text-center md:mt-8"
           style={{ opacity: textOpacity, y: textY }}
         >
-          <h2 className="font-display text-2xl md:text-5xl lg:text-6xl font-extrabold text-[#1B203D]">
+          <h2 className="font-display text-2xl font-extrabold text-[#1B203D] md:text-4xl lg:text-5xl">
             A unified operating layer.
           </h2>
-          <p className="mt-2 md:mt-4 max-w-2xl mx-auto text-sm md:text-xl font-medium text-[#1B203D]/70 leading-relaxed">
-            By fusing Pii Digital&apos;s enterprise cloud architecture with WebAura&apos;s intelligent design, we created Pii Aura—a singular, powerful operating system for education.
+          <p className="mx-auto mt-3 max-w-2xl text-sm font-medium leading-relaxed text-[#1B203D]/70 md:mt-4 md:text-lg">
+            By fusing Pii Digital&apos;s enterprise cloud architecture with WebAura&apos;s
+            intelligent design, we created Pii Aura—a singular, powerful operating system
+            for education.
           </p>
 
-          <div className="mt-4 md:mt-8 flex flex-row flex-wrap justify-center gap-2 md:gap-4">
+          <div className="mt-5 flex flex-row flex-wrap justify-center gap-2 md:mt-8 md:gap-4">
             <a
               href="https://webauraindia.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-xl border border-[#1B203D]/10 bg-white/70 px-4 py-2 md:px-6 md:py-3 font-sans text-xs md:text-sm font-semibold text-[#1B203D] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-600 hover:shadow-lg"
+              className="rounded-xl border border-[#1B203D]/10 bg-white/70 px-4 py-2 font-sans text-xs font-semibold text-[#1B203D] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-600 hover:shadow-lg md:px-6 md:py-3 md:text-sm"
             >
               Explore WebAura ↗
             </a>
@@ -181,13 +158,12 @@ export function Collaboration() {
               href="https://piidigitech.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-xl border border-[#1B203D]/10 bg-white/70 px-4 py-2 md:px-6 md:py-3 font-sans text-xs md:text-sm font-semibold text-[#1B203D] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-600 hover:shadow-lg"
+              className="rounded-xl border border-[#1B203D]/10 bg-white/70 px-4 py-2 font-sans text-xs font-semibold text-[#1B203D] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-600 hover:shadow-lg md:px-6 md:py-3 md:text-sm"
             >
               Explore Pii Digitech ↗
             </a>
           </div>
         </motion.div>
-
       </div>
     </section>
   );

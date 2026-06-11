@@ -47,22 +47,60 @@ export function DemoModal({ open, onOpenChange }: DemoModalProps) {
     try {
       const scriptURL =
         "https://script.google.com/macros/s/AKfycbxJkMhhHqnLONUaD7Lw3gQqyBdBtHrjCmLSu0h4nCCZglmDs738LijjbuCDRcdWykYnoQ/exec";
-      
-      // Google Apps Script only reads e.parameter for urlencoded POST bodies (not FormData/multipart).
-      const payload = new URLSearchParams({
-        FullName: fullName,
-        PhoneNumber: phoneNumber,
-        Email: email,
-        Institution: institution,
-        StudentSize: studentSize,
-        PreferredDate: preferredDate,
-        PreferredTime: preferredTime,
-      });
 
-      await fetch(scriptURL, {
-        method: "POST",
-        body: payload,
-        mode: "no-cors",
+      await new Promise<void>((resolve, reject) => {
+        const iframeName = `gsheet_${Date.now()}`;
+        const iframe = document.createElement("iframe");
+        iframe.name = iframeName;
+        iframe.style.display = "none";
+        document.body.appendChild(iframe);
+
+        const form = document.createElement("form");
+        form.method = "POST";
+        form.action = scriptURL;
+        form.target = iframeName;
+        form.style.display = "none";
+
+        const fields: Record<string, string> = {
+          FullName: fullName,
+          PhoneNumber: phoneNumber,
+          Email: email,
+          Institution: institution,
+          StudentSize: studentSize,
+          PreferredDate: preferredDate,
+          PreferredTime: preferredTime,
+        };
+
+        Object.entries(fields).forEach(([key, value]) => {
+          const input = document.createElement("input");
+          input.type = "hidden";
+          input.name = key;
+          input.value = value;
+          form.appendChild(input);
+        });
+
+        const cleanup = () => {
+          form.remove();
+          iframe.remove();
+        };
+
+        iframe.onload = () => {
+          cleanup();
+          resolve();
+        };
+
+        iframe.onerror = () => {
+          cleanup();
+          reject(new Error("Form submission failed"));
+        };
+
+        document.body.appendChild(form);
+        form.submit();
+
+        window.setTimeout(() => {
+          cleanup();
+          resolve();
+        }, 2000);
       });
 
       setSubmitted(true);
